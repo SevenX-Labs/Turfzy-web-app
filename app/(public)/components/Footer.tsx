@@ -90,10 +90,9 @@ export default function Footer() {
           <motion.div variants={itemVariants} className="lg:col-span-2 flex flex-col gap-6">
             <Link
               href="/"
-              className="group inline-flex items-center gap-1.5 text-3xl font-extrabold text-white font-clash tracking-tight"
+              className="text-3xl font-extrabold text-white font-clash tracking-tight hover:opacity-90 transition-opacity"
             >
-              Turf<span className="text-lime-500">zy</span>
-              <Sparkles size={18} className="text-lime-500 opacity-80 group-hover:opacity-100 transition-opacity" />
+              Turfzy
             </Link>
 
             <p className="text-white/40 text-[14px] leading-relaxed max-w-[260px]">

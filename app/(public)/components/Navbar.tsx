@@ -126,8 +126,8 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Right: Contact Us (Desktop only), Empty Spacer on Mobile for Perfect Center Balance */}
-          <div className="flex items-center">
+          {/* Right: Contact Us CTA (Desktop only), Empty Spacer on Mobile for Perfect Center Balance */}
+          <div className="flex items-center gap-2">
             <a
               href="#cta"
               onClick={closeDropdown}
@@ -230,35 +230,35 @@ export default function Navbar() {
                   {/* Links List */}
                   <div className="flex flex-col gap-1.5 pt-2 border-t border-white/[0.06]">
                     {/* Primary Highlighted Action */}
-                    <a
-                      href={APP_URLS.ownerWeb}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/for-owners"
+                      onClick={closeDropdown}
                       className="group/link flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#7ED321] hover:text-[#90e82e] p-1.5 -mx-1.5 rounded-lg hover:bg-white/[0.06] transition-all duration-150"
                     >
                       <ArrowUpRight
                         size={14}
                         className="stroke-[2.5] text-[#7ED321] transition-transform duration-150 group-hover/link:translate-x-1 group-hover/link:-translate-y-0.5"
                       />
-                      <span>Owner Web App</span>
-                    </a>
+                      <span>Owner Landing Page</span>
+                    </Link>
 
                     {/* Secondary Link 1 */}
                     <a
-                      href="#why-turfzy"
-                      onClick={closeDropdown}
+                      href={APP_URLS.ownerWeb}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group/link flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-gray-300 hover:text-white p-1.5 -mx-1.5 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
                     >
                       <ArrowUpRight
                         size={13}
                         className="text-gray-500 group-hover/link:text-[#7ED321] transition-transform duration-150 group-hover/link:translate-x-1 group-hover/link:-translate-y-0.5"
                       />
-                      <span>List Your Facility</span>
+                      <span>Launch Owner Web App</span>
                     </a>
 
                     {/* Secondary Link 2 */}
-                    <a
-                      href="#features"
+                    <Link
+                      href="/for-owners#onboarding-form"
                       onClick={closeDropdown}
                       className="group/link flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-gray-300 hover:text-white p-1.5 -mx-1.5 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
                     >
@@ -266,8 +266,8 @@ export default function Navbar() {
                         size={13}
                         className="text-gray-500 group-hover/link:text-[#7ED321] transition-transform duration-150 group-hover/link:translate-x-1 group-hover/link:-translate-y-0.5"
                       />
-                      <span>Pricing & Check-in Control</span>
-                    </a>
+                      <span>Partner Demo Request</span>
+                    </Link>
                   </div>
                 </div>
 
@@ -429,15 +429,14 @@ export default function Navbar() {
                     For Turf Owners
                   </span>
                 </div>
-                <a
-                  href={APP_URLS.ownerWeb}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/for-owners"
+                  onClick={closeDropdown}
                   className="flex items-center justify-between text-xs font-bold text-[#7ED321] py-1"
                 >
-                  <span>↗ Launch Owner Web App</span>
+                  <span>→ Owner Landing Page (/for-owners)</span>
                   <ArrowUpRight size={13} />
-                </a>
+                </Link>
               </div>
 
               {/* Card 3: How It Works */}

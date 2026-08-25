@@ -6,6 +6,7 @@ import HowItWorks       from "./components/HowItWorks";
 import WhyChoose        from "./components/WhyChoose";
 import Features         from "./components/Features";
 import DownloadApp      from "./components/DownloadApp";
+import OwnerBanner      from "./components/OwnerBanner";
 
 import FAQ              from "./components/FAQ";
 import CTA              from "./components/CTA";
@@ -25,9 +26,11 @@ export default function LandingPage() {
       <WhyChoose />
       <Features />
       <DownloadApp />
+      <OwnerBanner />
 
       <FAQ />
       <CTA />
     </>
   );
 }
+
