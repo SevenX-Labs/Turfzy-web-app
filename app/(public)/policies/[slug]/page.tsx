@@ -1,6 +1,8 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import PolicyRenderer from '../components/PolicyRenderer';
 import { POLICY_CONTENT } from '../policyData';
 
@@ -33,22 +35,35 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
   }
 
   return (
-    <div className="flex-1 min-h-[calc(100vh-80px)] bg-[#050804] py-24 px-6 relative overflow-hidden">
+    <div className="flex-1 min-h-[calc(100vh-80px)] bg-[#050804] py-16 px-6 relative overflow-hidden">
       {/* Ambient Deep Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-lime-500/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-lime-500/10 blur-[140px] rounded-full pointer-events-none" />
       
-      <div className="max-w-[900px] mx-auto w-full flex flex-col relative z-10 pt-10">
-        <div className="mb-12 border-b border-white/10 pb-10">
-          <h1 className="text-4xl md:text-5xl font-clash font-extrabold text-white mb-4 tracking-tight">
+      <div className="max-w-[850px] mx-auto w-full flex flex-col relative z-10">
+        
+        {/* Back Button */}
+        <Link 
+          href="/" 
+          className="inline-flex items-center gap-2 text-white/40 hover:text-lime-500 transition-colors duration-200 mb-8 self-start text-sm uppercase tracking-widest font-semibold"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Home
+        </Link>
+
+        {/* Header Section */}
+        <div className="mb-12 border-b border-white/5 pb-10">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-clash font-extrabold text-white mb-4 tracking-tight">
             {policy.title}
           </h1>
-          <p className="text-white/50 text-base">
+          <p className="text-white/50 text-base md:text-lg">
             Please read our {policy.title.toLowerCase()} carefully. This document outlines important information regarding your use of Turfzy.
           </p>
         </div>
         
-        {/* Render text directly */}
-        <PolicyRenderer content={content} />
+        {/* Document Content Card */}
+        <div className="bg-white/[0.02] border border-white/5 rounded-3xl p-6 md:p-12 shadow-2xl backdrop-blur-xl">
+          <PolicyRenderer content={content} />
+        </div>
       </div>
     </div>
   );
