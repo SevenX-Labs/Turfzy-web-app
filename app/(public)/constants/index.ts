@@ -350,10 +350,11 @@ export const FOOTER_LINKS = {
     { label: "Press Kit", href: "/press" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-    { label: "Refund Policy", href: "/refund" },
-    { label: "Cookie Policy", href: "/cookies" },
+    { label: "Privacy Policy", href: "/policies/privacy-policy" },
+    { label: "Terms of Service", href: "/policies/terms-and-conditions" },
+    { label: "Refund Policy", href: "/policies/cancellation-and-refund" },
+    { label: "Payments Policy", href: "/policies/payments-policy" },
+    { label: "Community Guidelines", href: "/policies/community-guidelines" },
   ],
   support: [
     { label: "Help Center", href: "/help" },

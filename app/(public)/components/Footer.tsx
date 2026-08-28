@@ -150,9 +150,9 @@ export default function Footer() {
 
           <div className="flex items-center gap-6">
             {[
-              { label: "Privacy", href: "/privacy" },
-              { label: "Terms", href: "/terms" },
-              { label: "Cookies", href: "/cookies" },
+              { label: "Privacy", href: "/policies/privacy-policy" },
+              { label: "Terms", href: "/policies/terms-and-conditions" },
+              { label: "Guidelines", href: "/policies/community-guidelines" },
             ].map(({ label, href }) => (
               <Link
                 key={label}
