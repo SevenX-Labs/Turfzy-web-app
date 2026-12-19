@@ -153,6 +153,7 @@ export default function Footer() {
               { label: "Privacy", href: "/policies/privacy-policy" },
               { label: "Terms", href: "/policies/terms-and-conditions" },
               { label: "Guidelines", href: "/policies/community-guidelines" },
+              { label: "Delete Account", href: "/delete-account" },
             ].map(({ label, href }) => (
               <Link
                 key={label}

@@ -6,12 +6,12 @@ import { ArrowLeft } from 'lucide-react';
 import PolicyRenderer from '../components/PolicyRenderer';
 import { POLICY_CONTENT } from '../policyData';
 
-const POLICY_MAP: Record<string, { title: string; file: string }> = {
-  'privacy-policy': { title: 'Privacy Policy', file: 'Turfzy_Privacy_Policy.pdf' },
-  'terms-and-conditions': { title: 'Terms and Conditions', file: 'Turfzy_Terms_and_Conditions.pdf' },
-  'cancellation-and-refund': { title: 'Cancellation and Refund Policy', file: 'Turfzy_Cancellation_and_Refund_Policy.pdf' },
-  'community-guidelines': { title: 'Community Guidelines', file: 'Turfzy_Community_Guidelines.pdf' },
-  'payments-policy': { title: 'Payments Policy', file: 'Turfzy_Payments_Policy.pdf' }
+const POLICY_MAP: Record<string, { title: string; file: string; lastUpdated: string }> = {
+  'privacy-policy': { title: 'Privacy Policy', file: 'Turfzy_Privacy_Policy.pdf', lastUpdated: 'December 19, 2026' },
+  'terms-and-conditions': { title: 'Terms and Conditions', file: 'Turfzy_Terms_and_Conditions.pdf', lastUpdated: 'December 19, 2026' },
+  'cancellation-and-refund': { title: 'Cancellation and Refund Policy', file: 'Turfzy_Cancellation_and_Refund_Policy.pdf', lastUpdated: 'July 15, 2026' },
+  'community-guidelines': { title: 'Community Guidelines', file: 'Turfzy_Community_Guidelines.pdf', lastUpdated: 'July 15, 2026' },
+  'payments-policy': { title: 'Payments Policy', file: 'Turfzy_Payments_Policy.pdf', lastUpdated: 'July 15, 2026' }
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -57,6 +57,9 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
           </h1>
           <p className="text-white/50 text-base md:text-lg">
             Please read our {policy.title.toLowerCase()} carefully. This document outlines important information regarding your use of Turfzy.
+          </p>
+          <p className="text-white/30 text-sm mt-4 uppercase tracking-widest font-semibold">
+            Last updated: {policy.lastUpdated}
           </p>
         </div>
         
