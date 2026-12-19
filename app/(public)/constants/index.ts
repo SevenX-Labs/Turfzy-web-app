@@ -355,6 +355,7 @@ export const FOOTER_LINKS = {
     { label: "Refund Policy", href: "/policies/cancellation-and-refund" },
     { label: "Payments Policy", href: "/policies/payments-policy" },
     { label: "Community Guidelines", href: "/policies/community-guidelines" },
+    { label: "Delete Account", href: "/delete-account" },
   ],
   support: [
     { label: "Help Center", href: "/help" },
