@@ -42,6 +42,7 @@ export default function DeleteAccountForm() {
   const [confirmText, setConfirmText] = useState('');
   const [tokens, setTokens] = useState<{ accessToken: string; sessionToken: string } | null>(null);
   const [permanentDeletionAt, setPermanentDeletionAt] = useState<string | null>(null);
+  const [alreadyDeleted, setAlreadyDeleted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -69,10 +70,18 @@ export default function DeleteAccountForm() {
 
   const verifyOtp = () =>
     run(async () => {
-      const res = await callApi<{ accessToken: string; sessionToken?: string }>(
-        `${accountType}/verify-otp`,
-        { method: 'POST', body: JSON.stringify({ phone, otp }) },
-      );
+      const res = await callApi<{
+        accessToken: string;
+        sessionToken?: string;
+        pendingDeletion?: boolean;
+        permanentDeletionAt?: string;
+      }>(`${accountType}/verify-otp`, { method: 'POST', body: JSON.stringify({ phone, otp }) });
+      if (res.pendingDeletion) {
+        setAlreadyDeleted(true);
+        setPermanentDeletionAt(res.permanentDeletionAt ?? null);
+        setStep('done');
+        return;
+      }
       if (!res.sessionToken) {
         throw new Error('Account deletion is temporarily unavailable. Please email sahil@sevenxlabs.in.');
       }
@@ -97,12 +106,17 @@ export default function DeleteAccountForm() {
     return (
       <div className="text-center py-4">
         <CheckCircle2 className="w-12 h-12 text-lime-500 mx-auto mb-4" />
-        <h2 className="text-2xl font-bold text-white mb-2">Your account has been deleted</h2>
+        <h2 className="text-2xl font-bold text-white mb-2">
+          {alreadyDeleted ? 'This account is already deleted' : 'Your account has been deleted'}
+        </h2>
         <p className="text-white/60">
-          You&apos;ve been signed out on every device.
+          {alreadyDeleted ? '' : 'You\u2019ve been signed out on every device.'}
           {permanentDeletionAt
             ? ` Your data will be permanently erased on ${formatDate(permanentDeletionAt)}.`
             : ' Your data will be permanently erased after 30 days.'}
+        </p>
+        <p className="text-white/40 text-sm mt-3">
+          Changed your mind? Sign in to the Turfzy app with this number before then and choose Restore.
         </p>
       </div>
     );
@@ -218,8 +232,8 @@ export default function DeleteAccountForm() {
         >
           <p className="text-white/70">
             You&apos;re about to delete the Turfzy {accountType === 'owner' ? 'turf owner' : 'player'} account for{' '}
-            <span className="text-white font-semibold">{phone}</span>. You won&apos;t be able to sign in again, and
-            the account will be permanently erased after 30 days.
+            <span className="text-white font-semibold">{phone}</span>. You&apos;ll be signed out everywhere, and
+            the account will be permanently erased after 30 days unless you sign in to the app again before then.
           </p>
           <label className="flex flex-col gap-2">
             <span className="text-white/70 text-sm">

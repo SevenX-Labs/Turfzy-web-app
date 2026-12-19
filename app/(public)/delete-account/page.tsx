@@ -7,13 +7,14 @@ import DeleteAccountForm from './DeleteAccountForm';
 export const metadata: Metadata = {
   title: 'Delete Your Account | Turfzy',
   description:
-    'Delete your Turfzy account. Your account is deactivated immediately and permanently erased after 30 days.',
+    'Delete your Turfzy account. Your account is deactivated immediately and permanently erased after 30 days. Sign in again within 30 days to restore it.',
 };
 
 const WHAT_HAPPENS = [
   'Your account is deactivated straight away and shown as deleted. You are signed out on every device.',
   'Your profile is hidden from other players, and any venues you list are removed from Turfzy.',
   'After 30 days, your profile and personal data are permanently erased.',
+  'Changed your mind? Sign in to the Turfzy app within 30 days and choose Restore to get your account back.',
   'Payment and invoice records we must keep by law are retained as described in our Privacy Policy.',
   'Upcoming bookings are not cancelled automatically. Cancel them in the app first if you need a refund.',
 ];
@@ -57,7 +58,7 @@ export default function DeleteAccountPage() {
             <Link href="/policies/privacy-policy" className="text-lime-500 hover:underline">
               Privacy Policy
             </Link>
-            . Deleted by mistake? Email sahil@sevenxlabs.in within 30 days.
+            . Questions? Email sahil@sevenxlabs.in.
           </p>
         </section>
 
