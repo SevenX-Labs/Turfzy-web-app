@@ -9,9 +9,9 @@ import { POLICY_CONTENT } from '../policyData';
 const POLICY_MAP: Record<string, { title: string; file: string; lastUpdated: string }> = {
   'privacy-policy': { title: 'Privacy Policy', file: 'Turfzy_Privacy_Policy.pdf', lastUpdated: 'December 19, 2026' },
   'terms-and-conditions': { title: 'Terms and Conditions', file: 'Turfzy_Terms_and_Conditions.pdf', lastUpdated: 'December 19, 2026' },
-  'cancellation-and-refund': { title: 'Cancellation and Refund Policy', file: 'Turfzy_Cancellation_and_Refund_Policy.pdf', lastUpdated: 'July 15, 2026' },
-  'community-guidelines': { title: 'Community Guidelines', file: 'Turfzy_Community_Guidelines.pdf', lastUpdated: 'July 15, 2026' },
-  'payments-policy': { title: 'Payments Policy', file: 'Turfzy_Payments_Policy.pdf', lastUpdated: 'July 15, 2026' }
+  'cancellation-and-refund': { title: 'Cancellation and Refund Policy', file: 'Turfzy_Cancellation_and_Refund_Policy.pdf', lastUpdated: 'December 19, 2026' },
+  'community-guidelines': { title: 'Community Guidelines', file: 'Turfzy_Community_Guidelines.pdf', lastUpdated: 'December 19, 2026' },
+  'payments-policy': { title: 'Payments Policy', file: 'Turfzy_Payments_Policy.pdf', lastUpdated: 'December 19, 2026' }
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

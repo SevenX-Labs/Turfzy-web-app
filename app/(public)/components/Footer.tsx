@@ -145,7 +145,7 @@ export default function Footer() {
           className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8"
         >
           <p className="text-[13px] text-white/30 text-center md:text-left">
-            © {year} Turfzy Technologies Pvt. Ltd. All rights reserved.
+            © {year} Turfzy. All rights reserved.
           </p>
 
           <div className="flex items-center gap-6">
